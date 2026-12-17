@@ -1,0 +1,192 @@
+---
+import { PROFILE } from '../data/profile';
+import { EXPERIENCE } from '../data/experience';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{PROFILE.name} — Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0.34in 0.45in;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: #111827;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        font-size: 8.6pt;
+        line-height: 1.3;
+      }
+      .page {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 4px 8px;
+      }
+      header {
+        border-bottom: 1.5px solid #111827;
+        padding-bottom: 5px;
+        margin-bottom: 7px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 16.5pt;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        font-size: 9pt;
+        color: #1d4ed8;
+        font-weight: 600;
+        margin-top: 1px;
+      }
+      .contact {
+        font-size: 8.2pt;
+        color: #374151;
+        margin-top: 2px;
+      }
+      h2 {
+        font-size: 8.8pt;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 1.5px;
+        margin: 6px 0 4px;
+        color: #111827;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .bold {
+        font-weight: 600;
+      }
+      .muted {
+        color: #4b5563;
+        font-size: 8.1pt;
+      }
+      ul {
+        margin: 2px 0 4px;
+        padding-left: 15px;
+      }
+      li {
+        margin-bottom: 1.5px;
+      }
+      .item {
+        margin-bottom: 4px;
+      }
+      .skills-grid p {
+        margin: 2px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>{PROFILE.name}</h1>
+        <div class="sub">{PROFILE.positioning.join(' | ')}</div>
+        <div class="contact">
+          {PROFILE.email} &bull; github.com/RishiPuli &bull; linkedin.com/in/rishipuli &bull; rishipuli.github.io
+        </div>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <div class="row">
+          <span class="bold">{PROFILE.university}, Kattankulathur</span>
+          <span class="muted">{PROFILE.studyPeriod}</span>
+        </div>
+        <div class="row">
+          <span>B.Tech, Computer Science &amp; Engineering (AI/ML)</span>
+          <span class="bold">CGPA: {PROFILE.cgpa}</span>
+        </div>
+        <div class="muted">Coursework: {PROFILE.coursework.join(', ')}</div>
+      </section>
+
+      <section>
+        <h2>Experience (Virtual Internships)</h2>
+        {
+          EXPERIENCE.map((exp) => (
+            <div class="item">
+              <div class="row">
+                <span class="bold">{exp.role} &mdash; {exp.organization}</span>
+                <span class="muted">{exp.period}</span>
+              </div>
+              <ul>
+                {exp.responsibilities.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Verified Projects</h2>
+        <div class="item">
+          <div class="row">
+            <span class="bold">AutoDev &mdash; Autonomous Multi-Agent Software Engineering Platform</span>
+            <span class="muted">Jan 2026 &ndash; May 2026</span>
+          </div>
+          <div class="muted">Python, FastAPI, CrewAI, FAISS, Ollama, React, TypeScript, WebSockets, Docker</div>
+          <ul>
+            <li>Architected a 7-agent CrewAI pipeline (Requirement, Architect, Coding, Testing, Debug, Deploy, Review) with role-scoped workspace tools and Path.resolve() sandboxing.</li>
+            <li>Integrated 384-d FAISS IndexFlatIP RAG memory and a 3-retry pytest DebugAgent loop, lifting 105-task benchmark pass rate from 80.0% to 90.48% (52.38% debug recovery).</li>
+            <li>Cut average task resolution time by 32.41% (4,618 ms to 3,121 ms) via DAG-concurrent scheduling and RAG-guided generation.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="row">
+            <span class="bold">MedIntel &mdash; Healthcare Intelligence &amp; Predictive Analytics Platform</span>
+            <span class="muted">May 2026</span>
+          </div>
+          <div class="muted">Python, XGBoost, SHAP, SciPy, NumPy, FastAPI, PostgreSQL 16, SQLAlchemy 2.0, Docker</div>
+          <ul>
+            <li>Built a HIPAA Safe Harbor de-identification pipeline over 12,500 encounters (6,847 patients) with StratifiedGroupKFold XGBoost readmission prediction (0.8600 ROC-AUC) and SHAP explainability.</li>
+            <li>Engineered a hybrid Okapi BM25 + OOV-free SupCon contrastive bi-encoder retriever over 25,500 medical abstracts achieving 91.27% Recall@10 and 0.9105 NDCG@10 at 27.42 ms latency.</li>
+            <li>Validated 19/23 clinical risk factors via Welch t-test, Mann-Whitney U, and Chi-Square with Benjamini-Hochberg FDR (q &lt; 0.05).</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="row">
+            <span class="bold">AgriTech &mdash; AI Plant Disease Detection System</span>
+            <span class="muted">May 2025 &ndash; Sep 2025</span>
+          </div>
+          <div class="muted">Python, TensorFlow/Keras, EfficientNetB0, OpenCV, Flask, Plotly.js</div>
+          <ul>
+            <li>Fine-tuned an ImageNet EfficientNetB0 classifier across 3 leaf classes (Healthy, Powdery Mildew, Rust), achieving 146/150 (97.33%) on confusion matrix evaluation and 94% reported benchmark accuracy.</li>
+            <li>Implemented OpenCV HSV LeafSegmenter preprocessing with 10% green-area validation and deployed via Flask REST API with prediction history analytics.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="skills-grid">
+        <h2>Technical Skills</h2>
+        <p><span class="bold">Languages:</span> Python, C++, Java, SQL, TypeScript, JavaScript</p>
+        <p><span class="bold">AI / ML &amp; GenAI:</span> TensorFlow, Keras, XGBoost, scikit-learn, SHAP, OpenCV, CrewAI, FAISS, Okapi BM25, Ollama, RAG</p>
+        <p><span class="bold">Backend, Cloud &amp; Tools:</span> FastAPI, Flask, Node.js, PostgreSQL, SQLAlchemy, React, Astro, AWS (Glue, S3, Redshift, IAM), Docker, Git, Pytest</p>
+      </section>
+
+      <section>
+        <h2>Certifications &amp; Achievements</h2>
+        <ul>
+          <li><span class="bold">Amazon ML Challenge 2025:</span> Ranked 4,063 / 80,000+ participants (Top 5%) building an end-to-end supervised ML pipeline.</li>
+          <li><span class="bold">Competitive Programming:</span> LeetCode Rating 1,414 (150+ problems solved across arrays, trees, graphs, DP).</li>
+          <li><span class="bold">Certifications:</span> AWS Certified AI Practitioner (2026), AWS Certified Cloud Practitioner (2026), SAP Certified Generative AI Developer (2026), Salesforce Certified Agentforce Specialist (2026), Google Cloud Career Launchpad – Cloud Engineer (2026), OCI Foundations Associate (2025).</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

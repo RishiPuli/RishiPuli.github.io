@@ -1,0 +1,185 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+import { EXPERIENCE } from '../data/experience';
+import { CERTIFICATIONS } from '../data/certifications';
+import { ACHIEVEMENTS } from '../data/achievements';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.featuredOrder - b.data.featuredOrder
+);
+---
+
+<BaseLayout
+  title={`Resume | ${PROFILE.name}`}
+  description="Verified engineering resume of Puli Rishi Kamal with in-browser preview and one-click PDF download."
+  canonicalPath="/resume"
+>
+  <div class="border-b border-[var(--border)] bg-grid-pattern no-print">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+            Curriculum Vitae
+          </p>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            Verified Resume
+          </h1>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Public-safe edition (personal phone number omitted for privacy).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/resume.pdf"
+            download="Puli_Rishi_Kamal_Resume.pdf"
+            class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            Download PDF
+          </a>
+          <a
+            href="/resume-print"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)]"
+          >
+            Open Printable View ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-10">
+    <!-- Embedded PDF Preview -->
+    <section class="no-print">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--text-muted)]">
+          PDF Preview (/resume.pdf)
+        </h2>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-[var(--accent-hover)] hover:underline">
+          Open raw PDF in new tab ↗
+        </a>
+      </div>
+      <div class="surface-card overflow-hidden">
+        <object
+          data="/resume.pdf"
+          type="application/pdf"
+          class="h-[680px] w-full bg-zinc-900"
+          aria-label="Puli Rishi Kamal Resume PDF"
+        >
+          <div class="p-8 text-center text-sm text-[var(--text-secondary)]">
+            <p>Inline PDF preview is unavailable in this browser.</p>
+            <a
+              href="/resume.pdf"
+              download="Puli_Rishi_Kamal_Resume.pdf"
+              class="mt-3 inline-block rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white"
+            >
+              Download Resume PDF
+            </a>
+          </div>
+        </object>
+      </div>
+    </section>
+
+    <!-- Structured Accessible HTML Resume -->
+    <section class="surface-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-[var(--border)] pb-4">
+        <h2 class="text-2xl font-bold text-[var(--text-primary)]">{PROFILE.name}</h2>
+        <p class="mt-1 text-sm text-[var(--accent-hover)]">{PROFILE.positioning.join(' · ')}</p>
+        <p class="mt-1 text-xs font-mono text-[var(--text-muted)]">
+          {PROFILE.email} · github.com/RishiPuli · linkedin.com/in/rishipuli
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Education</h3>
+        <div class="flex flex-wrap justify-between gap-2 text-sm">
+          <div>
+            <strong class="text-[var(--text-primary)]">{PROFILE.university}</strong> — {PROFILE.degree}
+          </div>
+          <span class="font-mono text-xs text-[var(--text-secondary)]">
+            {PROFILE.studyPeriod} · CGPA {PROFILE.cgpa}
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+          Virtual Internships
+        </h3>
+        <div class="space-y-4">
+          {
+            EXPERIENCE.map((exp) => (
+              <div>
+                <div class="flex flex-wrap justify-between gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                  <span>{exp.role} — {exp.organization}</span>
+                  <span class="font-mono text-xs font-normal text-[var(--text-muted)]">{exp.period}</span>
+                </div>
+                <ul class="mt-1.5 list-disc pl-5 text-xs leading-relaxed text-[var(--text-secondary)] space-y-1">
+                  {exp.responsibilities.map((r) => (
+                    <li>{r}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+          Featured Projects
+        </h3>
+        <div class="space-y-3">
+          {
+            projects.map((p) => (
+              <div>
+                <div class="flex flex-wrap justify-between gap-2 text-sm">
+                  <a href={`/projects/${p.slug}`} class="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-hover)]">
+                    {p.data.title}
+                  </a>
+                  <span class="font-mono text-xs text-[var(--text-muted)]">{p.data.date}</span>
+                </div>
+                <p class="mt-0.5 text-xs text-[var(--text-secondary)]">{p.data.tagline}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            Core Certifications
+          </h3>
+          <ul class="space-y-1 text-xs text-[var(--text-secondary)]">
+            {
+              CERTIFICATIONS.slice(0, 6).map((c) => (
+                <li>
+                  <strong class="text-[var(--text-primary)]">{c.name}</strong> ({c.issuer}, {c.issueDate})
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            Achievements
+          </h3>
+          <ul class="space-y-1 text-xs text-[var(--text-secondary)]">
+            {
+              ACHIEVEMENTS.map((a) => (
+                <li>
+                  <strong class="text-[var(--text-primary)]">{a.title}:</strong> {a.metric}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

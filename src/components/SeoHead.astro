@@ -1,0 +1,66 @@
+---
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogType = 'website',
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, PROFILE.siteUrl).toString();
+const ogImageUrl = new URL('/og-image.svg', PROFILE.siteUrl).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.name,
+  url: PROFILE.siteUrl,
+  email: `mailto:${PROFILE.email}`,
+  sameAs: [PROFILE.github, PROFILE.linkedin],
+  jobTitle: 'AI/ML Engineer & Software Engineer',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: PROFILE.university,
+  },
+  knowsAbout: PROFILE.interests,
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={PROFILE.name} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#09090b" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={`${PROFILE.name} — Engineering Portfolio`} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+{structuredData && (
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+)}

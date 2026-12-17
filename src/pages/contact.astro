@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmailButton from '../components/CopyEmailButton';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout
+  title={`Contact | ${PROFILE.name}`}
+  description="Contact Puli Rishi Kamal for AI/ML Engineering, Agentic AI, and Software Engineering internships or 2027 graduate roles."
+  canonicalPath="/contact"
+>
+  <div class="border-b border-[var(--border)] bg-grid-pattern">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">Get in Touch</p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Contact
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+        {PROFILE.availability.status} — {PROFILE.availability.detail}.
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div class="surface-card p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-[var(--text-primary)]">Direct Email</h2>
+          <p class="mt-1.5 text-sm text-[var(--text-secondary)]">
+            Fastest way to reach me for interview scheduling, engineering roles, or technical questions.
+          </p>
+          <div class="mt-4 font-mono text-sm text-[var(--accent-hover)]">{PROFILE.email}</div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`mailto:${PROFILE.email}?subject=Engineering%20Opportunity%20%E2%80%94%20Puli%20Rishi%20Kamal`}
+            class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            Open Mail Client →
+          </a>
+          <CopyEmailButton client:load email={PROFILE.email} compact />
+        </div>
+      </div>
+
+      <div class="surface-card p-6 space-y-4">
+        <h2 class="text-base font-semibold text-[var(--text-primary)]">Developer Profiles</h2>
+        <div class="space-y-3">
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-3.5 transition-colors hover:border-[var(--border-strong)]"
+          >
+            <div>
+              <div class="text-sm font-medium text-[var(--text-primary)]">GitHub</div>
+              <div class="text-xs font-mono text-[var(--text-muted)]">github.com/RishiPuli</div>
+            </div>
+            <span class="text-xs font-mono text-[var(--accent-hover)]">↗</span>
+          </a>
+
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-3.5 transition-colors hover:border-[var(--border-strong)]"
+          >
+            <div>
+              <div class="text-sm font-medium text-[var(--text-primary)]">LinkedIn</div>
+              <div class="text-xs font-mono text-[var(--text-muted)]">linkedin.com/in/rishipuli</div>
+            </div>
+            <span class="text-xs font-mono text-[var(--accent-hover)]">↗</span>
+          </a>
+
+          <a
+            href="/resume"
+            class="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-3.5 transition-colors hover:border-[var(--border-strong)]"
+          >
+            <div>
+              <div class="text-sm font-medium text-[var(--text-primary)]">Verified Resume</div>
+              <div class="text-xs font-mono text-[var(--text-muted)]">Preview &amp; PDF Download</div>
+            </div>
+            <span class="text-xs font-mono text-[var(--accent-hover)]">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

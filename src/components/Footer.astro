@@ -1,0 +1,42 @@
+---
+import { PROFILE } from '../data/profile';
+---
+
+<footer class="mt-20 border-t border-[var(--border)] bg-[var(--surface)]/40 no-print">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div>
+      <div class="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+        <span>{PROFILE.name}</span>
+        <span class="text-[var(--text-muted)]">·</span>
+        <span class="text-xs font-mono text-[var(--text-secondary)]">Class of {PROFILE.graduationYear}</span>
+      </div>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">
+        Built with Astro, TypeScript, Tailwind CSS &amp; verified repository data. Deployed statically on GitHub Pages.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
+      <a href="/projects" class="hover:text-[var(--text-primary)] transition-colors">Projects</a>
+      <a href="/about" class="hover:text-[var(--text-primary)] transition-colors">About</a>
+      <a href="/resume" class="hover:text-[var(--text-primary)] transition-colors">Resume</a>
+      <a href="/contact" class="hover:text-[var(--text-primary)] transition-colors">Contact</a>
+      <span class="text-[var(--border-strong)]">|</span>
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--text-primary)] transition-colors"
+      >
+        GitHub
+      </a>
+      <a
+        href={PROFILE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--text-primary)] transition-colors"
+      >
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</footer>

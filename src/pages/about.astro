@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+import { BEYOND_RESUME } from '../data/beyond';
+import { SKILL_CATEGORIES } from '../data/skills';
+---
+
+<BaseLayout
+  title={`About & Engineering Philosophy | ${PROFILE.name}`}
+  description="Academic background, problem-solving methodology, hard engineering challenges solved, and technical focus areas of Puli Rishi Kamal."
+  canonicalPath="/about"
+>
+  <div class="border-b border-[var(--border)] bg-grid-pattern">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+        Background &amp; Beyond the Resume
+      </p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        About {PROFILE.name}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+        {PROFILE.degree} at {PROFILE.university} ({PROFILE.studyPeriod}, CGPA {PROFILE.cgpa}).
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-14">
+    <!-- Core Narrative Grid -->
+    <section aria-labelledby="narrative-heading">
+      <h2 id="narrative-heading" class="text-xl font-semibold tracking-tight text-[var(--text-primary)] mb-5">
+        Engineering Journey &amp; Aspirations
+      </h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="surface-card p-5">
+          <h3 class="text-sm font-semibold text-[var(--text-primary)]">Academic Foundation</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.about.academicBackground}
+          </p>
+        </div>
+        <div class="surface-card p-5">
+          <h3 class="text-sm font-semibold text-[var(--text-primary)]">Problem-Solving Methodology</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.about.problemSolvingApproach}
+          </p>
+        </div>
+        <div class="surface-card p-5">
+          <h3 class="text-sm font-semibold text-[var(--text-primary)]">Technical Learning Journey</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.about.learningJourney}
+          </p>
+        </div>
+        <div class="surface-card p-5">
+          <h3 class="text-sm font-semibold text-[var(--text-primary)]">Professional Aspirations</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.about.aspirations}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beyond the Resume -->
+    <section aria-labelledby="beyond-heading">
+      <div class="mb-6">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+          Beyond the Resume
+        </p>
+        <h2 id="beyond-heading" class="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+          Engineering Notes &amp; Trade-Offs
+        </h2>
+        <p class="mt-1 text-sm text-[var(--text-secondary)]">
+          Architectural decisions, real debugging challenges, and lessons that do not fit onto a one-page resume.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        {
+          BEYOND_RESUME.map((sec) => (
+            <div class="surface-card p-6">
+              <h3 class="text-base font-semibold text-[var(--text-primary)]">{sec.title}</h3>
+              <p class="mt-0.5 text-xs text-[var(--text-muted)]">{sec.subtitle}</p>
+              <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {sec.points.map((pt) => (
+                  <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-4">
+                    <h4 class="text-xs font-semibold text-[var(--text-primary)]">{pt.heading}</h4>
+                    <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {pt.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Areas of Interest -->
+    <section class="surface-card p-6">
+      <h2 class="text-base font-semibold text-[var(--text-primary)] mb-3">Areas of Technical Interest</h2>
+      <div class="flex flex-wrap gap-2">
+        {
+          PROFILE.interests.map((area) => (
+            <span class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-mono text-[var(--text-secondary)]">
+              {area}
+            </span>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Compact Skill Cross-Reference -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+          Full Verified Skills Directory
+        </h2>
+        <a href="/projects" class="text-xs font-mono text-[var(--accent-hover)] hover:underline">
+          View Project Evidence →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {
+          SKILL_CATEGORIES.map((cat) => (
+            <div class="surface-card p-4">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                {cat.title}
+              </h3>
+              <p class="text-sm text-[var(--text-secondary)]">
+                {cat.items.map((i) => i.name).join(' · ')}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

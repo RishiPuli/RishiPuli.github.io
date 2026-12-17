@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout
+  title={`Page Not Found (404) | ${PROFILE.name}`}
+  description="The requested page could not be found."
+  canonicalPath="/404"
+>
+  <div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
+    <div class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-mono text-[var(--accent-hover)]">
+      HTTP 404
+    </div>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      Route not found
+    </h1>
+    <p class="mt-3 text-sm text-[var(--text-secondary)]">
+      The page you requested does not exist or may have moved. Use the links below or press{' '}
+      <kbd class="rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-xs">⌘K</kbd> to navigate.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)]"
+      >
+        Back to Overview
+      </a>
+      <a
+        href="/projects"
+        class="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]"
+      >
+        Browse Projects
+      </a>
+    </div>
+  </div>
+</BaseLayout>

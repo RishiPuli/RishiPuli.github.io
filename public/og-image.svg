@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#18181b" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#111114" stroke="#27272a" stroke-width="1.5"/>
+  <circle cx="122" cy="128" r="7" fill="#3b82f6"/>
+  <text x="142" y="135" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="500">rishipuli.github.io</text>
+  <text x="114" y="245" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5">Puli Rishi Kamal</text>
+  <text x="114" y="305" fill="#60a5fa" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="500">AI/ML Engineer · Agentic AI Developer · Software Engineer</text>
+  <text x="114" y="375" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="24">Building intelligent systems that solve real-world problems.</text>
+  <rect x="114" y="445" width="215" height="48" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="136" y="476" fill="#e4e4e7" font-family="monospace" font-size="20">SRMIST · 9.8 CGPA</text>
+  <rect x="348" y="445" width="290" height="48" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="370" y="476" fill="#e4e4e7" font-family="monospace" font-size="20">AWS · SAP Certified</text>
+  <rect x="657" y="445" width="320" height="48" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="679" y="476" fill="#e4e4e7" font-family="monospace" font-size="20">Amazon ML Top 5%</text>
+</svg>

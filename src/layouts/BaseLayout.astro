@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: Record<string, unknown>;
+}
+
+const { title, description, canonicalPath = '/', ogType = 'website', structuredData } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-view="recruiter">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogType={ogType}
+      structuredData={structuredData}
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('portfolio-theme');
+          if (savedTheme === 'light') {
+            document.documentElement.classList.add('light');
+          }
+          const savedView = localStorage.getItem('portfolio-view-mode');
+          if (savedView === 'engineer' || savedView === 'recruiter') {
+            document.documentElement.setAttribute('data-view', savedView);
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] selection:bg-blue-500/25">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <CommandPalette client:idle />
+  </body>
+</html>

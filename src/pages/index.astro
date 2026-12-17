@@ -1,0 +1,518 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GithubContributions from '../components/GithubContributions';
+import CopyEmailButton from '../components/CopyEmailButton';
+import { PROFILE } from '../data/profile';
+import { SKILL_CATEGORIES } from '../data/skills';
+import { EXPERIENCE } from '../data/experience';
+import { CERTIFICATIONS } from '../data/certifications';
+import { ACHIEVEMENTS } from '../data/achievements';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.featuredOrder - b.data.featuredOrder
+);
+---
+
+<BaseLayout
+  title={`${PROFILE.name} — AI/ML & Software Engineer`}
+  description="Engineering portfolio of Puli Rishi Kamal: multi-agent AI workflows (AutoDev), healthcare predictive analytics (MedIntel), computer vision (AgriTech), AWS/SAP certifications, and system architecture case studies."
+  canonicalPath="/"
+>
+  <!-- Hero Section -->
+  <section class="border-b border-[var(--border)] bg-grid-pattern">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-xs">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--success)]" />
+            <span class="font-medium text-[var(--text-primary)]">{PROFILE.availability.status}</span>
+          </div>
+
+          <h1 class="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            {PROFILE.headline}
+          </h1>
+
+          <p class="mt-4 text-sm font-mono text-[var(--accent-hover)]">
+            {PROFILE.name} · {PROFILE.positioning.join(' · ')}
+          </p>
+
+          <p class="recruiter-only mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.introRecruiter}
+          </p>
+          <p class="engineer-only mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.introEngineer}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="/projects"
+              class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+            >
+              View Projects
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/resume.pdf"
+              download="Puli_Rishi_Kamal_Resume.pdf"
+              class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-elevated)]"
+            >
+              Download Resume
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            >
+              Contact
+            </a>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-5 text-xs font-mono text-[var(--text-muted)]">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--text-primary)] transition-colors"
+            >
+              github.com/RishiPuli ↗
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--text-primary)] transition-colors"
+            >
+              linkedin.com/in/rishipuli ↗
+            </a>
+            <a href={`mailto:${PROFILE.email}`} class="hover:text-[var(--text-primary)] transition-colors">
+              {PROFILE.email}
+            </a>
+          </div>
+        </div>
+
+        <!-- Engineering Credentials Bento Card -->
+        <div class="lg:col-span-4">
+          <div class="surface-card p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                Verified Profile
+              </span>
+              <span class="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-mono text-[var(--accent-hover)]">
+                SRMIST ’{String(PROFILE.graduationYear).slice(2)}
+              </span>
+            </div>
+
+            <dl class="space-y-3 text-sm">
+              <div class="flex items-baseline justify-between gap-2">
+                <dt class="text-[var(--text-muted)]">Degree</dt>
+                <dd class="text-right font-medium text-[var(--text-primary)]">B.Tech CSE (AI/ML)</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <dt class="text-[var(--text-muted)]">CGPA</dt>
+                <dd class="font-mono font-semibold text-[var(--text-primary)]">{PROFILE.cgpa}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <dt class="text-[var(--text-muted)]">Amazon ML ’25</dt>
+                <dd class="font-mono font-semibold text-[var(--success)]">Top 5% (4,063 / 80K+)</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <dt class="text-[var(--text-muted)]">Certifications</dt>
+                <dd class="text-right font-mono text-xs text-[var(--text-primary)]">
+                  AWS AI · AWS Cloud · SAP GenAI
+                </dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <dt class="text-[var(--text-muted)]">DSA / LeetCode</dt>
+                <dd class="font-mono text-xs text-[var(--text-primary)]">1,414 Rating · 150+ Solved</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Systems (Strictly the 4 requested projects) -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="featured-projects-heading">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+          Selected Engineering Systems
+        </p>
+        <h2
+          id="featured-projects-heading"
+          class="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+        >
+          Featured Case Studies
+        </h2>
+      </div>
+      <a
+        href="/projects"
+        class="text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+      >
+        Explore &amp; filter all 4 projects →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {
+        allProjects.map((project) => {
+          const isVerified = project.data.status === 'Verified Repository';
+          return (
+            <article class="surface-card surface-card-interactive flex flex-col justify-between p-6">
+              <div>
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-2 py-0.5 text-[11px] font-mono text-[var(--text-secondary)]">
+                      {project.data.category}
+                    </span>
+                    <span class="text-xs font-mono text-[var(--text-muted)]">{project.data.date}</span>
+                  </div>
+                  {isVerified ? (
+                    <span class="rounded-full bg-[var(--success-soft)] px-2 py-0.5 text-[10px] font-mono text-[var(--success)]">
+                      Verified Repo
+                    </span>
+                  ) : (
+                    <span class="rounded-full bg-[var(--warning-soft)] px-2 py-0.5 text-[10px] font-mono text-[var(--warning)]">
+                      Pending Audit
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                  <a
+                    href={`/projects/${project.slug}`}
+                    class="hover:text-[var(--accent-hover)] transition-colors"
+                  >
+                    {project.data.title}
+                  </a>
+                </h3>
+
+                <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {project.data.tagline}
+                </p>
+
+                {/* Metrics Row */}
+                <div class="mt-4 grid grid-cols-2 gap-2.5">
+                  {project.data.metrics.slice(0, 2).map((m) => (
+                    <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-2">
+                      <div class="text-sm font-semibold font-mono text-[var(--text-primary)]">
+                        {m.value}
+                      </div>
+                      <div class="text-[11px] text-[var(--text-muted)]">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Engineer mode extra bullet */}
+                <div class="engineer-only mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-3 text-xs text-[var(--text-secondary)]">
+                  {project.data.highlightsEngineer[0]}
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                <div class="flex flex-wrap gap-1.5">
+                  {project.data.stack.slice(0, 4).map((tech) => (
+                    <span class="rounded bg-[var(--surface-elevated)] px-2 py-0.5 text-[11px] font-mono text-[var(--text-muted)]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={`/projects/${project.slug}`}
+                  class="text-xs font-medium text-[var(--accent-hover)] hover:underline"
+                >
+                  Read Case Study →
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- About Brief + Engineering Focus -->
+  <section class="border-y border-[var(--border)] bg-[var(--surface)]/30">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">About</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+            Engineering Approach
+          </h2>
+          <a
+            href="/about"
+            class="mt-3 inline-block text-xs font-mono text-[var(--accent-hover)] hover:underline"
+          >
+            Read engineering notes &amp; beyond the resume →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+          <div class="surface-card p-5">
+            <h3 class="text-sm font-semibold text-[var(--text-primary)]">Deterministic Verification</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {PROFILE.about.problemSolvingApproach}
+            </p>
+          </div>
+          <div class="surface-card p-5">
+            <h3 class="text-sm font-semibold text-[var(--text-primary)]">Reliable Applied AI</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {PROFILE.about.engineeringFocus}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Matrix (Verified, No Fake % Bars) -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="skills-heading">
+    <div class="mb-8">
+      <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+        Verified Capabilities
+      </p>
+      <h2 id="skills-heading" class="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+        Technical Stack
+      </h2>
+      <p class="mt-1 text-sm text-[var(--text-secondary)]">
+        Every technology listed is grounded in inspected project repositories, certifications, or coursework.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        SKILL_CATEGORIES.map((cat) => (
+          <div class="surface-card p-5">
+            <h3 class="text-sm font-semibold text-[var(--text-primary)]">{cat.title}</h3>
+            <p class="mt-1 text-xs text-[var(--text-muted)]">{cat.description}</p>
+            <div class="mt-3.5 space-y-2.5">
+              {cat.items.map((item) => (
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 p-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-xs font-medium text-[var(--text-primary)]">{item.name}</span>
+                    {item.projects.length > 0 && (
+                      <div class="flex flex-wrap gap-1">
+                        {item.projects.map((p) => (
+                          <a
+                            href={`/projects/${p.slug}`}
+                            class="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-mono text-[var(--accent-hover)] hover:underline"
+                          >
+                            {p.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <p class="engineer-only mt-1 text-[11px] text-[var(--text-muted)]">
+                    {item.verifiedVia}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section class="border-y border-[var(--border)] bg-[var(--surface)]/30">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Experience Timeline -->
+        <div class="lg:col-span-7">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+            Virtual Training &amp; Labs
+          </p>
+          <h2 class="mt-1 mb-6 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+            Experience
+          </h2>
+
+          <div class="relative space-y-6 border-l border-[var(--border-strong)] pl-6">
+            {
+              EXPERIENCE.map((exp) => (
+                <div class="relative surface-card p-5">
+                  <span
+                    aria-hidden="true"
+                    class="absolute -left-[31px] top-6 h-2.5 w-2.5 rounded-full border-2 border-[var(--bg)] bg-[var(--accent)]"
+                  />
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="text-base font-semibold text-[var(--text-primary)]">{exp.role}</h3>
+                    <span class="text-xs font-mono text-[var(--text-muted)]">{exp.period}</span>
+                  </div>
+                  <div class="mt-0.5 text-xs font-medium text-[var(--accent-hover)]">
+                    {exp.organization} · {exp.programType}
+                  </div>
+                  <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {exp.summary}
+                  </p>
+                  <ul class="mt-3 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                    {exp.responsibilities.map((r) => (
+                      <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="engineer-only mt-3 rounded border border-[var(--border)] bg-[var(--bg)]/60 p-2.5 text-[11px] text-[var(--text-muted)]">
+                    <strong class="text-[var(--text-secondary)]">Deliverables:</strong>{' '}
+                    {exp.deliverables.join(' · ')}
+                  </div>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    {exp.technologies.map((t) => (
+                      <span class="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-mono text-[var(--text-muted)]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Education & Achievements -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+              Academic Background
+            </p>
+            <h2 class="mt-1 mb-4 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+              Education
+            </h2>
+            <div class="surface-card p-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-semibold text-[var(--text-primary)]">{PROFILE.university}</h3>
+                  <p class="mt-0.5 text-xs text-[var(--text-secondary)]">{PROFILE.degree}</p>
+                </div>
+                <span class="rounded bg-[var(--success-soft)] px-2 py-0.5 text-xs font-mono font-semibold text-[var(--success)]">
+                  {PROFILE.cgpa}
+                </span>
+              </div>
+              <p class="mt-2 text-xs font-mono text-[var(--text-muted)]">
+                {PROFILE.studyPeriod} · {PROFILE.location}
+              </p>
+              <div class="mt-4 border-t border-[var(--border)] pt-3">
+                <div class="mb-2 text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                  Core Coursework
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  {PROFILE.coursework.map((course) => (
+                    <span class="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+              Competitions &amp; Recognition
+            </p>
+            <h2 class="mt-1 mb-4 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+              Achievements
+            </h2>
+            <div class="space-y-3">
+              {
+                ACHIEVEMENTS.map((ach) => (
+                  <div class="surface-card p-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="text-sm font-semibold text-[var(--text-primary)]">{ach.title}</h3>
+                      <span class="text-xs font-mono text-[var(--accent-hover)]">{ach.metric}</span>
+                    </div>
+                    <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {ach.description}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="certifications-heading">
+    <div class="mb-8">
+      <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent-hover)]">
+        Verified Credentials
+      </p>
+      <h2 id="certifications-heading" class="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+        Certifications
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        CERTIFICATIONS.map((cert) => (
+          <div class="surface-card flex flex-col justify-between p-5">
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-2 py-0.5 text-[10px] font-mono text-[var(--text-secondary)]">
+                  {cert.issuer}
+                </span>
+                <span class="text-[11px] font-mono text-[var(--text-muted)]">{cert.issueDate}</span>
+              </div>
+              <h3 class="text-sm font-semibold text-[var(--text-primary)]">{cert.name}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">{cert.summary}</p>
+            </div>
+
+            <div class="mt-4 border-t border-[var(--border)] pt-3 text-[11px] font-mono">
+              {cert.credentialId && (
+                <div class="truncate text-[var(--text-muted)]">ID: {cert.credentialId}</div>
+              )}
+              {cert.expiryDate && (
+                <div class="text-[var(--text-muted)]">Valid through: {cert.expiryDate}</div>
+              )}
+              {cert.verificationUrl && (
+                <a
+                  href={cert.verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1 inline-block text-[var(--accent-hover)] hover:underline"
+                >
+                  Verify Credential ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- GitHub Activity -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <GithubContributions client:visible />
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+    <div class="surface-card flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+          Interested in working together?
+        </h2>
+        <p class="mt-1 text-sm text-[var(--text-secondary)]">
+          Available for AI/ML Engineering &amp; Software Engineering internships and 2027 graduate roles.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <CopyEmailButton client:visible email={PROFILE.email} />
+        <a
+          href={`mailto:${PROFILE.email}`}
+          class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          Send Email →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
