@@ -1,0 +1,6 @@
+import{c,j as e}from"./createLucideIcon.1TLBss0v.js";import{r as i}from"./index.DLkBFFtG.js";import{C as n}from"./check.CTpezILK.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const d=[["rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2",key:"17jyea"}],["path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",key:"zix9uf"}]],x=c("Copy",d);function u({email:t,compact:r=!1}){const[a,s]=i.useState(!1),o=async()=>{navigator.clipboard?.writeText&&(await navigator.clipboard.writeText(t).catch(()=>{}),s(!0),setTimeout(()=>s(!1),2200))};return e.jsx("button",{type:"button",onClick:o,"aria-label":`Copy email address ${t}`,className:`inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] ${r?"px-3 py-1.5 text-xs":"px-4 py-2.5 text-sm"}`,children:a?e.jsxs(e.Fragment,{children:[e.jsx(n,{className:"h-4 w-4 text-[var(--success)]"}),e.jsxs("span",{className:"text-[var(--success)]",children:["Copied ",t]})]}):e.jsxs(e.Fragment,{children:[e.jsx(x,{className:"h-4 w-4 text-[var(--text-secondary)]"}),e.jsx("span",{children:r?"Copy Email":t})]})})}export{u as default};
